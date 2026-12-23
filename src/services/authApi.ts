@@ -1,46 +1,32 @@
-import axios from "axios";
+import { api, API_BASE_URL } from "../api/axiosInstance";
 
-export type LoginRequest = {
-  email: string;
-  password: string;
-  rememberMe: boolean;
+export type AuthProvider = "google";
+export type AuthUser = {
+  id: string;
+  displayName: string;
+  email: string | null;
+  emailVerified: boolean;
+  workspaceId: string;
+  workspaceRole: string;
+  sessionId: string;
 };
+export type AuthResponse = { user: AuthUser };
+export type ProviderAvailability = { google: boolean };
 
-export type RegisterRequest = {
-  name: string;
-  email: string;
-  password: string;
-};
-
-export type AuthProvider = "google" | "telegram";
-
-const apiBaseUrl = import.meta.env.VITE_API_URL;
-const authApi = axios.create({
-  baseURL: apiBaseUrl,
-  withCredentials: true,
-  headers: { "Content-Type": "application/json" },
-});
-
-const requireApiUrl = () => {
-  if (!apiBaseUrl) {
-    throw new Error("The authentication API is not configured.");
-  }
-};
-
-export function getProviderStartUrl(provider: AuthProvider): string | null {
-  if (!apiBaseUrl) {
-    return null;
-  }
-
-  return `${apiBaseUrl.replace(/\/+$/, "")}/auth/${provider}/start`;
+export function getProviderStartUrl(intent: "login" | "register"): string {
+  return `${API_BASE_URL}/auth/google?intent=${intent}`;
 }
 
-export async function login(request: LoginRequest): Promise<void> {
-  requireApiUrl();
-  await authApi.post("/auth/login", request);
+export async function getCurrentUser(): Promise<AuthResponse> {
+  const { data } = await api.get<AuthResponse>("/auth/session/current");
+  return data;
 }
 
-export async function register(request: RegisterRequest): Promise<void> {
-  requireApiUrl();
-  await authApi.post("/auth/register", request);
+export async function logout(): Promise<void> {
+  await api.post("/auth/logout");
+}
+
+export async function getProviderAvailability(): Promise<ProviderAvailability> {
+  const { data } = await api.get<ProviderAvailability>("/auth/providers");
+  return data;
 }
