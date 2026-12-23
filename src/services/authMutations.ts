@@ -1,5 +1,1 @@
-export {
-  useLoginMutation,
-  useLogoutMutation,
-  useRegisterMutation,
-} from "./authQueries";
+export { useLogoutMutation } from "./authQueries";

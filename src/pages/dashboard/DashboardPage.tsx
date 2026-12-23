@@ -59,7 +59,7 @@ export default function DashboardPage() {
       <Stack alignItems={{ xs: "stretch", sm: "center" }} direction={{ xs: "column", sm: "row" }} justifyContent="space-between" spacing={2}>
         <div>
           <Typography component="h1" variant="h4">Projects</Typography>
-          <Typography color="text.secondary">Signed in as {user?.name}</Typography>
+          <Typography color="text.secondary">Signed in as {user?.displayName}</Typography>
         </div>
         <Button disabled={logout.isPending} onClick={handleLogout} variant="outlined">Sign out</Button>
       </Stack>
