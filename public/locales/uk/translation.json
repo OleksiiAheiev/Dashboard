@@ -1,3 +1,32 @@
 {
-  "title": "Українська тест"
+  "title": "Українська тест",
+  "auth": {
+    "brand": "AI Software Factory",
+    "loginTitle": "З поверненням",
+    "loginSubtitle": "Увійдіть, щоб продовжити роботу у своєму просторі.",
+    "registerTitle": "Створити обліковий запис",
+    "registerSubtitle": "Створіть обліковий запис, щоб почати роботу.",
+    "name": "Ім’я та прізвище",
+    "email": "Електронна пошта",
+    "password": "Пароль",
+    "confirmPassword": "Підтвердіть пароль",
+    "passwordMismatch": "Паролі не збігаються.",
+    "showPassword": "Показати пароль",
+    "hidePassword": "Приховати пароль",
+    "rememberMe": "Запам’ятати мене",
+    "signIn": "Увійти",
+    "register": "Створити акаунт",
+    "noAccount": "Ще не маєте акаунту?",
+    "hasAccount": "Вже маєте акаунт?",
+    "or": "або",
+    "continueGoogle": "Продовжити з Google",
+    "continueTelegram": "Продовжити з Telegram",
+    "providersUnavailable": "Вхід через провайдери запрацює після налаштування auth API.",
+    "registered": "Акаунт створено. Тепер можна увійти.",
+    "submitting": "Вхід…",
+    "registering": "Створюємо акаунт…",
+    "apiError": "Не вдалося виконати запит. Перевірте з’єднання з API та спробуйте ще раз.",
+    "language": "Мова",
+    "switchTheme": "Змінити тему"
+  }
 }

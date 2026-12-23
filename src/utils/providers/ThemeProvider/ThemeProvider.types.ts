@@ -8,6 +8,5 @@ export enum ThemeMode {
 export interface ThemeContextValue {
   mode: ThemeMode;
   setThemeMode: (theme: ThemeMode) => void;
-  toggleThemeMode: () => void;
   theme: Theme;
 };
