@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { AppRouter } from "./routes/router";
 import { ThemeProvider } from '@utils/providers/ThemeProvider/ThemeProvider';
+import { GlobalStyle } from '@utils/styles/GlobalStyles';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
+        <GlobalStyle />
         <AppRouter />
       </ThemeProvider>
       <ReactQueryDevtools />
