@@ -20,7 +20,6 @@
     "hasAccount": "Вже маєте акаунт?",
     "or": "або",
     "continueGoogle": "Продовжити з Google",
-    "continueTelegram": "Продовжити з Telegram",
     "providersUnavailable": "Вхід через провайдери запрацює після налаштування auth API.",
     "registered": "Акаунт створено. Тепер можна увійти.",
     "submitting": "Вхід…",
