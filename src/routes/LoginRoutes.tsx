@@ -1,12 +1,11 @@
 import { PublicLayout } from "@layout/PublicLayout";
+import AuthLayout from "@layout/AuthLayout";
+import LoginPage from "@pages/auth/LoginPage";
+import RegisterPage from "@pages/auth/RegisterPage";
 import { PAGE_PATH } from "./paths";
-import { AuthLayout } from "@layout/AuthLayout";
-import { lazy } from "react";
-
-const Login = lazy(() => import('@pages/auth/Login'))
-const Register = lazy(() => import('@pages/auth/Register'))
 
 const LoginRoutes = {
+  path: ":locale/auth",
   element: <PublicLayout />,
   children: [
     {
@@ -14,15 +13,15 @@ const LoginRoutes = {
       children: [
         {
           path: PAGE_PATH.login,
-          element: <Login />
+          element: <LoginPage />,
         },
         {
           path: PAGE_PATH.register,
-          element: <Register />
-        }
-      ]
-    }
-  ]
-}
+          element: <RegisterPage />,
+        },
+      ],
+    },
+  ],
+};
 
 export default LoginRoutes;

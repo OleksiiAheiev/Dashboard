@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router';
-import { PAGE_PATH } from './paths';
+import { authPath, PAGE_PATH } from './paths';
 import { ErrorBoundary } from '../ErrorBoundary';
 import LoginRoutes from './LoginRoutes';
 import MainRoutes from './MainRoutes';
@@ -7,8 +7,7 @@ import { AppLayout } from '@layout/AppLayout';
 
 
 const InitialRoute = () => {
-  const isAuthenticated = false;
-  return <Navigate to={isAuthenticated ? PAGE_PATH.dashboard : PAGE_PATH.main} replace />;
+  return <Navigate to={authPath("uk", "login", "light")} replace />;
 };
 
 const router = createBrowserRouter([
@@ -19,7 +18,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <InitialRoute /> },
       MainRoutes, LoginRoutes,
-      { path: "*", element: <Navigate to={PAGE_PATH.main} replace /> }
+      { path: "*", element: <Navigate to={authPath("uk", "login", "light")} replace /> }
     ]
   }
 ]);
