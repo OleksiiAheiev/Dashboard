@@ -30,7 +30,6 @@
     "hasAccount": "Already have an account?",
     "or": "or",
     "continueGoogle": "Continue with Google",
-    "continueTelegram": "Continue with Telegram",
     "providersUnavailable": "Provider sign-in will work after the authentication API is configured.",
     "registered": "Account created. You can sign in now.",
     "submitting": "Signing in…",

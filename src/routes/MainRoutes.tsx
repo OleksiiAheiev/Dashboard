@@ -1,6 +1,8 @@
-import PrivateLayout from '@layout/PrivateLayout';
+
+import { PrivateLayout } from '@layout/PrivateLayout';
 import { PAGE_PATH } from './paths';
 import { Suspense } from 'react';
+import DashboardPage from '@pages/dashboard/DashboardPage';
 
 const MainRoutes = {
   element: <PrivateLayout />,
@@ -9,7 +11,7 @@ const MainRoutes = {
       path: PAGE_PATH.dashboard,
       element: (
         <Suspense fallback={<div>Loading...</div>}>
-          <>dashboard</>
+          <DashboardPage />
         </Suspense>
       )
     }

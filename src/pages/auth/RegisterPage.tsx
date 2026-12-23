@@ -105,7 +105,7 @@ export default function RegisterPage() {
           {mutation.isPending ? t("auth.registering", "Creating account…") : t("auth.register", "Create account")}
         </Button>
       </Stack>
-      <AuthProviderButtons />
+      <AuthProviderButtons intent="register" />
     </AuthPanel>
   );
 }
