@@ -13,6 +13,7 @@ export default function RegisterPage() {
   const { locale = "uk" } = useParams();
   const [searchParams] = useSearchParams();
   const theme = searchParams.get("theme") === "dark" ? "dark" : "light";
+  const accountNotFound = searchParams.get("error") === "account_not_found";
   const mutation = useRegisterMutation();
   const [passwordMismatch, setPasswordMismatch] = useState(false);
 
@@ -58,6 +59,14 @@ export default function RegisterPage() {
       subtitle={t("auth.registerSubtitle", "Create an account to get started.")}
       title={t("auth.registerTitle", "Create account")}
     >
+      {accountNotFound && (
+        <Alert severity="info">
+          {t(
+            "auth.googleAccountNotFound",
+            "No account is linked to this Google account yet. Continue with Google below to create one.",
+          )}
+        </Alert>
+      )}
       <Stack component="form" onSubmit={handleSubmit} spacing={2.25}>
         <TextField
           autoComplete="name"
